@@ -157,6 +157,7 @@
   - HMI
   - Industrial automation
   - Panel wiring
+  hidden: true
   cover: media/projects/mitsubishi-electric-cup/cover.jpg
   details: |
     4th Mitsubishi Electric Cup, held 15–16 February 2019 - a national-level automation competition run by Mitsubishi Electric India.
