@@ -1,6 +1,62 @@
 # Projects — edited by the admin tool (admin/). You can also edit by hand.
 # Order on the page = order here. hidden: true = draft (not shown on the live site).
 
+- id: msc-dissertation
+  title: Dynamic Energy Source Selection for the UK Smart Grid
+  category: University
+  date: '2025'
+  summary: MSc dissertation. A hybrid AHP, Entropy and PROMETHEE decision model that re-ranks six UK generation sources every hour from live National Grid data, instead of a fixed dispatch order.
+  role: Sole author. Built the model, the hourly dataset and the Excel VBA automation.
+  team: MSc Engineering Management, University of Leicester. Supervised by Dr Yang Liu.
+  tags:
+  - AHP
+  - Entropy weighting
+  - PROMETHEE
+  - Multi-criteria decision making
+  - Excel VBA
+  - Energy systems
+  featured: true
+  cover: media/projects/msc-dissertation/cover.svg
+  details: |
+    **Problem.** Grid dispatch still leans on static, rule-based priority orders. They can't react when wind or solar output jumps, so clean energy goes unused and costlier, higher-carbon plant stays on.
+
+    **Question.** Can a multi-criteria model rank energy sources hour by hour, balancing cost, carbon, reliability and live grid conditions?
+
+    **Approach**
+    - **AHP** weights the strategic criteria from expert judgement: levelised cost (64.8%), grid reliability (23.0%) and ramp-up feasibility (12.2%). Consistency ratio 0.003, well under the 0.10 limit.
+    - **Entropy** weights the operational criteria from the data itself, recalculated every hour: carbon intensity, capacity factor, generation mix and excess energy.
+    - The two sets are blended with an **α coefficient** (0.6 in the base case), then **PROMETHEE** ranks the sources by net outranking flow.
+    - Alternatives: gas turbine, solar, wind, nuclear, biomass and imports.
+
+    **Data.** Hourly UK data for March 2025 (719 time steps) from National Grid ESO and Elexon BMRS, processed in Excel with VBA macros that loop the weighting and ranking for every hour.
+
+    **Results**
+    - At 01:00 on 1 March 2025 the ranking was gas turbine, imports, wind, nuclear, solar, biomass.
+    - The weights shift through the day as grid conditions change, while cost keeps a steady, high weight.
+    - Sensitivity analysis (α from 0.3 to 0.7): gas turbine held 1st place throughout. Imports climbed from 4th to 2nd as live data gained weight, showing the value of interconnectors for real-time balancing.
+    - Fixed-weight models misjudge time-sensitive sources such as solar.
+
+    **Limitations and next steps.** Data granularity, subjectivity in the AHP judgements, and the computing load of continuous real-time ranking. Next: run it on forecast data so operators can prepare in advance, test on live grid operations, and add machine learning.
+  links: []
+  media:
+  - type: image
+    src: media/projects/msc-dissertation/framework.png
+    caption: 'Proposed hybrid framework: AHP and Entropy weights combined, then ranked with PROMETHEE'
+  - type: image
+    src: media/projects/msc-dissertation/ahp-hierarchy.png
+    caption: 'Criteria hierarchy: economic, environmental and technical'
+  - type: image
+    src: media/projects/msc-dissertation/ahp-weights.png
+    caption: 'AHP weights: LCOE 64.8%, grid reliability 23.0%, ramp-up 12.2%'
+  - type: image
+    src: media/projects/msc-dissertation/entropy-hierarchy.png
+    caption: Entropy hierarchy for the time-varying criteria
+  - type: image
+    src: media/projects/msc-dissertation/hourly-weights-surface.jpg
+    caption: Combined criteria weights hour by hour
+  - type: image
+    src: media/projects/msc-dissertation/sensitivity-alpha.png
+    caption: Source rankings as the entropy share (α) rises from 0.3 to 0.7
 - id: warehouse-automation
   title: Robotic Warehouse Automation - PLC Control Software
   category: Work
@@ -240,47 +296,6 @@
   - type: image
     src: media/projects/robocon/2017-certificate.jpg
     caption: Robocon 2017 participation certificate
-- id: msc-dissertation
-  title: Dynamic Energy Source Selection for the UK Smart Grid
-  category: University
-  date: '2025'
-  summary: MSc dissertation. A hybrid AHP, Entropy and PROMETHEE decision model that re-ranks six UK generation sources every hour from live National Grid data, instead of a fixed dispatch order.
-  role: Sole author. Built the model, the hourly dataset and the Excel VBA automation.
-  team: MSc Engineering Management, University of Leicester. Supervised by Dr Yang Liu.
-  tags: [AHP, Entropy weighting, PROMETHEE, Multi-criteria decision making, Excel VBA, Energy systems]
-  featured: true
-  cover: media/projects/msc-dissertation/cover.svg
-  details: |
-    **Problem.** Grid dispatch still leans on static, rule-based priority orders. They can't react when wind or solar output jumps, so clean energy goes unused and costlier, higher-carbon plant stays on.
-
-    **Question.** Can a multi-criteria model rank energy sources hour by hour, balancing cost, carbon, reliability and live grid conditions?
-
-    **Approach**
-    - **AHP** weights the strategic criteria from expert judgement: levelised cost (64.8%), grid reliability (23.0%) and ramp-up feasibility (12.2%). Consistency ratio 0.003, well under the 0.10 limit.
-    - **Entropy** weights the operational criteria from the data itself, recalculated every hour: carbon intensity, capacity factor, generation mix and excess energy.
-    - The two sets are blended with an **α coefficient** (0.6 in the base case), then **PROMETHEE** ranks the sources by net outranking flow.
-    - Alternatives: gas turbine, solar, wind, nuclear, biomass and imports.
-
-    **Data.** Hourly UK data for March 2025 (719 time steps) from National Grid ESO and Elexon BMRS, processed in Excel with VBA macros that loop the weighting and ranking for every hour.
-
-    **Results**
-    - At 01:00 on 1 March 2025 the ranking was gas turbine, imports, wind, nuclear, solar, biomass.
-    - The weights shift through the day as grid conditions change, while cost keeps a steady, high weight.
-    - Sensitivity analysis (α from 0.3 to 0.7): gas turbine held 1st place throughout. Imports climbed from 4th to 2nd as live data gained weight, showing the value of interconnectors for real-time balancing.
-    - Fixed-weight models misjudge time-sensitive sources such as solar.
-
-    **Limitations and next steps.** Data granularity, subjectivity in the AHP judgements, and the computing load of continuous real-time ranking. Next: run it on forecast data so operators can prepare in advance, test on live grid operations, and add machine learning.
-  links: []
-  media:
-    - {type: image, src: media/projects/msc-dissertation/framework.png, caption: 'Proposed hybrid framework: AHP and Entropy weights combined, then ranked with PROMETHEE'}
-    - {type: image, src: media/projects/msc-dissertation/ahp-hierarchy.png, caption: 'Criteria hierarchy: economic, environmental and technical'}
-    - {type: image, src: media/projects/msc-dissertation/ahp-weights.png, caption: 'AHP weights: LCOE 64.8%, grid reliability 23.0%, ramp-up 12.2%'}
-    - {type: image, src: media/projects/msc-dissertation/entropy-hierarchy.png, caption: Entropy hierarchy for the time-varying criteria}
-    - {type: image, src: media/projects/msc-dissertation/hourly-weights-surface.jpg, caption: Combined criteria weights hour by hour}
-    - {type: image, src: media/projects/msc-dissertation/sensitivity-alpha.png, caption: Source rankings as the entropy share (α) rises from 0.3 to 0.7}
-    - {type: image, src: media/projects/msc-dissertation/vba-entropy-macro.png, caption: Excel VBA macro looping the hourly entropy weights}
-    - {type: image, src: media/projects/msc-dissertation/vba-promethee-macro.png, caption: Excel VBA macro looping the hourly PROMETHEE ranking}
-  
 - id: smart-grid
   title: Smart Grid - Dynamic Load Monitoring (B.Eng Final Project)
   category: College
@@ -333,26 +348,6 @@
   - type: image
     src: media/projects/festo-internship/cover.jpg
     caption: Virtual production line in CIROS
-- id: freelance-automation
-  title: Freelance Automation Projects - Dosing, Andon & Utilities
-  category: Work
-  date: 2022 – 2023
-  summary: Small PLC/IoT automation jobs for process and industrial clients - fertiliser dosing, an industrial Andon system and utility consumption monitoring.
-  role: Technical project consultant (freelance), Pune.
-  tags:
-  - PLC
-  - IoT
-  - Field instrumentation
-  - Andon
-  - Control logic
-  cover: media/projects/freelance-automation/cover.svg
-  details: |
-    - **Fertiliser dosing automation** - designed an automated dosing system that improved nutrient delivery accuracy
-    - **Industrial Andon system** - faster response to bottlenecks and faults on the line
-    - **Utility consumption automation** - monitoring and control to use resources more efficiently
-    - Client support on control-logic changes, hardware/software troubleshooting and performance tuning
-  links: []
-  media: []
 - id: inventory-heatmap
   title: Inventory Movement Heat Map
   category: Personal
@@ -368,24 +363,6 @@
   details: Draft - publish once the tool and its GitHub repo exist. Use anonymised sample data only.
   links: []
   media: []
-- id: traffic-junction-model
-  title: Traffic Junction Model
-  category: College
-  date: 20XX
-  summary: Draft - scaled traffic junction with servo-operated barriers and IR sensors.
-  tags:
-  - Sensors
-  - Servo control
-  hidden: true
-  cover: media/projects/traffic-junction-model/cover.jpg
-  links: []
-  media:
-  - type: image
-    src: media/projects/traffic-junction-model/cover.jpg
-    caption: Junction layout
-  - type: image
-    src: media/projects/traffic-junction-model/model.png
-    caption: Model
 - id: workshops-events
   title: Workshops & Events - Robotics Research Lab
   category: Events
