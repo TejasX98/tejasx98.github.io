@@ -280,7 +280,8 @@
     - {type: image, src: media/projects/msc-dissertation/sensitivity-alpha.png, caption: Source rankings as the entropy share (α) rises from 0.3 to 0.7}
     - {type: image, src: media/projects/msc-dissertation/vba-entropy-macro.png, caption: Excel VBA macro looping the hourly entropy weights}
     - {type: image, src: media/projects/msc-dissertation/vba-promethee-macro.png, caption: Excel VBA macro looping the hourly PROMETHEE ranking}
-  id: smart-grid
+  
+- id: smart-grid
   title: Smart Grid - Dynamic Load Monitoring (B.Eng Final Project)
   category: College
   date: '2020'
